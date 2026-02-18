@@ -1,0 +1,114 @@
+﻿@model List<UserRolesViewModel>
+
+@{
+    ViewData["Title"] = "Users & Roles";
+}
+
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="section-title mb-0">Users & Roles Management</h4>
+    </div>
+
+    <div class="card custom-card p-3">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead class="erp-header">
+                    <tr>
+                        <th>Email</th>
+                        <th>Assigned Roles</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                                No users found.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@user.Email</td>
+
+                                <td>
+                                    @if (!string.IsNullOrEmpty(user.Roles))
+                                    {
+                                        <span class="badge bg-primary">
+                                            @user.Roles
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No Roles Assigned</span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    <a asp-action="Manage"
+                                       asp-route-id="@user.UserId"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Manage Roles
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* @model List<UserRolesViewModel>
+
+<h2>Users & Roles</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Manage</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.Roles</td>
+                <td>
+                    <a asp-action="Manage" asp-route-id="@user.UserId" class="btn btn-primary btn-sm">
+                        Manage Roles
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+ *@

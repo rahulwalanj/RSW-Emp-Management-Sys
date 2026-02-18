@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\rsw_Emp_Managment.props" />
+</Project>

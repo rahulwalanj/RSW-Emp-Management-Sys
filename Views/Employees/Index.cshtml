@@ -1,0 +1,206 @@
+﻿
+
+
+@model IEnumerable<rsw_Emp_Managment.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee Management";
+}
+
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0">Employee List</h2>
+
+        @if (User.IsInRole("Admin") || User.IsInRole("HR"))
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                + Add Employee
+            </a>
+        }
+    </div>
+
+    <div class="card custom-card p-3">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="erp-header">
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.FullName)</th>
+                        <th>@Html.DisplayNameFor(model => model.Email)</th>
+                        <th>@Html.DisplayNameFor(model => model.DateOfBirth)</th>
+                        <th>@Html.DisplayNameFor(model => model.Salary)</th>
+                        <th>@Html.DisplayNameFor(model => model.Department)</th>
+                        <th>Status</th>
+                        <th>@Html.DisplayNameFor(model => model.Address)</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.FullName</td>
+                            <td>@item.Email</td>
+                            <td>@item.DateOfBirth</td>
+                            <td>₹ @item.Salary</td>
+                            <td>@item.Department?.DepartmentName</td>
+
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactive</span>
+                                }
+                            </td>
+
+                            <td>@item.Address</td>
+
+                            <td class="d-flex flex-wrap gap-1">
+
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.EmployeeId"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Details
+                                    </a>
+                                }
+
+                                @if (User.IsInRole("Admin") || User.IsInRole("HR"))
+                                {
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.EmployeeId"
+                                       class="btn btn-sm btn-outline-warning ">
+                                        Edit
+                                    </a>
+                                }
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.EmployeeId"
+                                       class="btn btn-sm btn-outline-danger">
+                                        Delete
+                                    </a>
+                                }
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+@* 
+
+
+@model IEnumerable<rsw_Emp_Managment.Models.Employee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    @if (User.IsInRole("Admin") || User.IsInRole("HR"))
+    {
+        <a asp-action="Create" class="btn btn-success mb-2">Add Employee</a>
+    }
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateOfBirth)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Salary)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Department)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateOfBirth)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Salary)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Department.DepartmentName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsActive)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                    <!-- DETAILS: only logged-in users -->
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-action="Details" asp-route-id="@item.EmployeeId" class="btn btn-info btn-sm">Details</a>
+                    }
+
+                   <!--  EDIT: only Admin or HR -->
+                    @if (User.IsInRole("Admin") || User.IsInRole("HR"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.EmployeeId" class="btn btn-warning btn-sm">Edit</a>
+                    }
+
+                    <!--  DELETE: only Admin -->
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.EmployeeId" class="btn btn-danger btn-sm">Delete</a>
+                    }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+*@

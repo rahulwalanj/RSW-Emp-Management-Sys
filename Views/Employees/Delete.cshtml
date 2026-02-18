@@ -1,0 +1,83 @@
+﻿@model rsw_Emp_Managment.Models.Employee
+
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title text-danger mb-0">Delete Employee</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            Back to List
+        </a>
+    </div>
+
+    <div class="card custom-card border-danger p-4">
+
+        <div class="alert alert-danger">
+            <strong>Warning!</strong>
+            Are you sure you want to permanently delete this employee record?
+        </div>
+
+        <hr />
+
+        <div class="row mb-2">
+            <div class="col-md-3 fw-bold">Full Name:</div>
+            <div class="col-md-9">@Model.FullName</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-md-3 fw-bold">Email:</div>
+            <div class="col-md-9">@Model.Email</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-md-3 fw-bold">Date of Birth:</div>
+            <div class="col-md-9">@Model.DateOfBirth</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-md-3 fw-bold">Salary:</div>
+            <div class="col-md-9">₹ @Model.Salary</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-md-3 fw-bold">Department:</div>
+            <div class="col-md-9">@Model.Department?.DepartmentName</div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-md-3 fw-bold">Status:</div>
+            <div class="col-md-9">
+                @if (Model.IsActive)
+                {
+                    <span class="badge bg-success">Active</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Inactive</span>
+                }
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3 fw-bold">Address:</div>
+            <div class="col-md-9">@Model.Address</div>
+        </div>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="EmployeeId" />
+
+            <button type="submit" class="btn btn-danger px-4">
+                Confirm Delete
+            </button>
+
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+
+</div>
